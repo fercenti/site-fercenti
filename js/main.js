@@ -6,18 +6,19 @@
 const header = document.querySelector(".header");
 const waFloat = document.querySelector(".wa-float");
 const ctaSection = document.querySelector("#contato");
+let waReady = false; // o botão entra logo depois da animação do título do hero
 const onScroll = () => {
   header.classList.toggle("is-scrolled", window.scrollY > 40);
-  // aparece depois do hero e some a partir da seção de contato (que já tem o botão) até o rodapé
+  // visível desde o hero; some a partir da seção de contato (que já tem o botão) até o rodapé
   if (waFloat) {
-    const pastHero = window.scrollY > window.innerHeight * 0.8;
     const ctaRect = ctaSection?.getBoundingClientRect();
     const atCta = ctaRect && ctaRect.top < window.innerHeight * 0.7;
-    waFloat.classList.toggle("is-visible", pastHero && !atCta);
+    waFloat.classList.toggle("is-visible", waReady && !atCta);
   }
 };
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+setTimeout(() => { waReady = true; onScroll(); }, 1200);
 
 /* ---------- Menu mobile ---------- */
 const toggle = document.querySelector(".menu-toggle");

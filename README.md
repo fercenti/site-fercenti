@@ -90,7 +90,7 @@ Todos os efeitos foram escritos à mão, sem bibliotecas:
 - **Linha do método** que avança com a rolagem e acende cada etapa
 - **Botões magnéticos**, que acompanham levemente o cursor
 - **Faixa com texto em movimento contínuo**, barra de progresso de leitura e header que muda ao rolar
-- **Botão flutuante do WhatsApp**, que aparece depois do topo e some na seção de contato
+- **Botão flutuante do WhatsApp**, que aparece junto com o topo e some na seção de contato
 
 ### Acessibilidade e performance
 
