@@ -1,0 +1,217 @@
+/* =========================================================
+   COMPONENTES — botões, cards, etapas
+   ========================================================= */
+
+/* ---------- Botões ---------- */
+.btn {
+  --btn-bg: var(--verde-luz);
+  --btn-fg: var(--navy);
+  position: relative;
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  border: 0; cursor: pointer;
+  background: var(--btn-bg); color: var(--btn-fg);
+  font-weight: 700; font-size: .95rem;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #fff;
+  transform: translateY(101%);
+  transition: transform .5s var(--ease);
+}
+.btn:hover::before { transform: translateY(0); }
+.btn:hover { box-shadow: 0 10px 30px -10px var(--btn-bg); }
+.btn svg { width: 16px; height: 16px; transition: transform .4s var(--ease); }
+.btn:hover svg { transform: translate(3px, -3px); }
+
+.btn--outline {
+  --btn-bg: transparent; --btn-fg: #fff;
+  border: 1px solid rgba(255,255,255,.28);
+}
+.btn--outline::before { background: var(--verde-luz); }
+.btn--outline:hover { color: var(--navy); border-color: var(--verde-luz); }
+
+.btn--dark { --btn-bg: var(--verde); --btn-fg: #fff; }
+.btn--dark::before { background: var(--azul-petroleo); }
+
+.btn--sm { padding: 11px 20px; font-size: .88rem; }
+.btn--lg { padding: 19px 32px; font-size: 1.02rem; }
+.btn .icon-wa { width: 22px; height: 22px; }
+.btn:hover .icon-wa { transform: none; }
+
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+.link-arrow svg { width: 16px; height: 16px; transition: transform .4s var(--ease); }
+.link-arrow:hover svg { transform: translate(4px, -4px); }
+
+/* ---------- Card flutuante "glass" (hero) ---------- */
+.glass-card {
+  display: flex; gap: 16px; align-items: center;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: rgba(14, 34, 54, .55);
+  border: 1px solid rgba(43, 211, 154, .25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -20px rgba(0,0,0,.6);
+  animation: float 6s ease-in-out infinite;
+}
+.glass-card__icon {
+  flex: none;
+  width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(43, 211, 154, .14);
+  color: var(--verde-luz);
+}
+.glass-card small { display: block; font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-claro); }
+.glass-card strong { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; }
+@keyframes float { 50% { transform: translateY(-12px); } }
+
+/* ---------- Card de solução ---------- */
+.solution-card {
+  --mx: 50%; --my: 50%;
+  position: relative;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: clamp(24px, 3vw, 34px);
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid rgba(36,59,80,.1);
+  overflow: hidden;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s;
+  transform-style: preserve-3d;
+}
+.solution-card:hover {
+  border-color: rgba(71,122,96,.35);
+  box-shadow: 0 30px 60px -30px rgba(21,28,36,.35);
+}
+.solution-card__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.solution-card__num {
+  font-family: var(--font-display);
+  font-size: .9rem; color: var(--cinza-azulado);
+}
+.solution-card__icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: var(--verde-claro); color: var(--verde);
+  transition: background .4s, color .4s, transform .5s var(--ease);
+}
+.solution-card:hover .solution-card__icon { background: var(--azul-petroleo); color: var(--verde-luz); transform: rotate(-8deg) scale(1.05); }
+.solution-card__icon svg { width: 26px; height: 26px; }
+.solution-card h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); color: var(--azul-petroleo); }
+.solution-card p { color: var(--cinza-azulado); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li {
+  font-size: .78rem; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--off-white); color: var(--azul-petroleo);
+  border: 1px solid rgba(36,59,80,.08);
+}
+.solution-card .tags { margin-top: auto; padding-top: 4px; }
+
+/* Card de destaque com imagem */
+.solution-card--image {
+  grid-row: span 2;
+  padding: 0;
+  background: #E9ECE8 url("../assets/img/solucoes.jpg") center / cover;
+  justify-content: flex-end;
+}
+.solution-card--image .solution-card__overlay {
+  padding: clamp(22px, 3vw, 30px);
+  background: linear-gradient(0deg, rgba(242,243,241,.96) 35%, transparent);
+}
+.solution-card--image h3 { font-size: 1.25rem; }
+
+/* ---------- Lista com check ---------- */
+.check-list { display: grid; gap: 14px; }
+.check-list li { display: flex; gap: 14px; align-items: center; font-weight: 600; color: var(--azul-petroleo); }
+.check-list li::before {
+  content: "";
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23477A60' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* ---------- Etapa do método ---------- */
+.step {
+  display: grid; gap: 14px; align-content: start; position: relative;
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(255,255,255,.07);
+  transition: border-color .5s, background .5s;
+}
+.step:hover { border-color: rgba(43,211,154,.3); background: rgba(255,255,255,.04); }
+.step__dot {
+  position: absolute; top: -55px; left: 24px;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--navy); border: 2px solid rgba(255,255,255,.25);
+  transition: background .5s, border-color .5s, box-shadow .5s;
+}
+.step.is-active .step__dot { background: var(--verde-luz); border-color: var(--verde-luz); box-shadow: 0 0 0 6px rgba(43,211,154,.15); }
+.step__num {
+  font-family: var(--font-display);
+  font-size: 3.4rem; line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.35);
+  transition: color .6s, -webkit-text-stroke-color .6s;
+}
+.step.is-active .step__num { color: var(--verde-luz); -webkit-text-stroke-color: var(--verde-luz); }
+.step h3 { font-size: 1.5rem; }
+.step p { color: var(--texto-claro); font-size: .96rem; }
+
+/* =========================================================
+   EFEITO DO MOUSE (luz que segue o cursor + inclinação 3D)
+   Coloque data-tilt em qualquer caixa para ativar.
+   data-tilt="2" deixa a inclinação mais suave (bom para caixas grandes).
+   --spot muda a cor da luz.
+   ========================================================= */
+[data-tilt] {
+  --mx: 50%; --my: 50%;
+  --spot: rgba(43, 211, 154, .14);
+  position: relative;
+  transform-style: preserve-3d;
+}
+[data-tilt]::after {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), var(--spot), transparent 45%);
+  opacity: 0; transition: opacity .4s;
+}
+[data-tilt]:hover::after { opacity: 1; }
+/* a inclinação responde rápido, sem o atraso da animação de entrada */
+.js [data-tilt].is-visible {
+  transition: opacity .9s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s;
+  transition-delay: 0s;
+}
+
+/* =========================================================
+   ANIMAÇÕES DE ENTRADA (ativadas pelo animations.js)
+   Use data-reveal="up|left|right|zoom" em qualquer elemento
+   ========================================================= */
+.js [data-reveal] {
+  opacity: 0;
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+.js [data-reveal="up"]    { transform: translateY(40px); }
+.js [data-reveal="left"]  { transform: translateX(-40px); }
+.js [data-reveal="right"] { transform: translateX(40px); }
+.js [data-reveal="zoom"]  { transform: scale(.94); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Título que surge palavra por palavra */
+.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.split-word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+.is-visible .split-word > span, .split-word.is-visible > span { transform: none; }

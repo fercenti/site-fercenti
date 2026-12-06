@@ -1,0 +1,10 @@
+# Pacotes temporários de deploy
+*.zip
+
+# Arquivos do sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Configurações locais do Claude Code (pessoais)
+.claude/settings.local.json
